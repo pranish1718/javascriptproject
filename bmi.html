@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<style>
+    .dt{
+         border: 2px solid  rgb(87, 194, 236);
+      width: 590px;
+      border-radius: 15px;
+      height: 350px;
+      margin-left: 25%;
+      margin-top: 10%;
+      background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20250205/pngtree-soft-pastel-floral-design-light-blue-background-image_16896113.jpg");
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;;
+    }
+    .head1{
+        margin-left: 190px;
+    }
+    .it{
+        
+        height: 60px;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+    input{
+        height: 30px;
+        width: 150px;
+        border-radius: 10px;
+        border: 2px solid skyblue;
+    }
+    label{
+        font-size: 25px;
+        margin-left: 15px;
+    }
+button{
+    margin-top: 40px;
+    margin-left: 250px;
+    width: 100px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size:20px;
+    background-color: rgb(147, 138, 206);
+    border-radius: 15px;
+    border: none;
+
+}
+button:hover{
+    background-color: rgb(97, 46, 145);
+}
+.one{
+    margin-top: 30px;
+    margin-left: 210px;
+}
+.two{
+    margin-left: 200px;
+}
+
+
+</style>
+<body>
+    <div class="dt">
+    <h1 class="head1">BMI Calulator</h1>
+    <div class="it">
+    <label for="height">height:</label>
+    <input type="text" id="num"><br><br>
+    <label for="weight">weight:</label>
+    <input type="text"id="num1"><br>
+    </div>
+    <button onclick="bmicalc()" >check</button>
+    <h2 class=" one"id="result"></h2>
+    <h2 class="two"id="res"></h2>
+     </div>
+
+
+
+
+
+
+
+
+
+
+    <script>
+        function bmicalc(){
+             let x= document.getElementById("num").value
+             console.log(x)
+                let y= document.getElementById("num1").value
+             console.log(y)
+
+             let x3=x/100
+             let w =y/(x3*x3)
+             let z=w.toFixed(2)
+             console.log(z);
+             let res=document.getElementById("result").textContent=`Your BMI is ${z}`
+             console.log(res)
+
+             if(z<20){
+                let underweight=document.getElementById("res").textContent="you are underweight"
+   console.log('underweight');
+    
+}else if(z>=20 && z<=60){
+      let underweight1=document.getElementById("res").textContent="you are normal"
+   console.log('underweight1');
+    
+}
+else if(z>60 && z<=80){
+      let underweight2=document.getElementById("res").textContent="you are overweight"
+   console.log('underweight2');
+    
+}else{
+       let underweight3=document.getElementById("res").textContent="you are obese"
+   console.log('underweight3');
+    
+}
+        }
+    </script>
+   
+</body>
+</html>

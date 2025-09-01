@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.box{
+    height: 300px;
+    width: 300px;
+    border: 1px solid;
+    border-radius: 20px;
+    background-color: rgba(45, 226, 187, 0.404);
+    margin-left: 36%;
+    margin-top: 30px;
+        display: grid;
+    grid-template-columns:repeat(3,1fr) ;
+}
+
+.bx1{
+    height: 60px;
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  border-color:rgba(45, 226, 187, 0.404); ;
+    border: 1px solid;
+    border-radius: 12px;
+    margin-left: 15px;
+    margin-top: 20px;
+    background-color: rgb(101, 237, 241);
+    font-size: 30px;
+   
+    
+}
+</style>
+<body>
+    <div>
+        <div class="box" id="xox">
+            <div class="bx1" id="bo0" onclick="game(0)"></div>
+           <div class="bx1"id="bo1"  onclick="game(1)"></div>
+            <div class="bx1" id="bo2" onclick="game(2)"></div>
+             <div class="bx1" id="bo3"  onclick="game(3)"></div>
+              <div class="bx1" id="bo4" onclick="game(4)"></div>
+               <div class="bx1"id="bo5"  onclick="game(5)"></div>
+                <div class="bx1"id="bo6"  onclick="game(6)"></div>
+                <div class="bx1"id="bo7"  onclick="game(7)"></div>
+                <div class="bx1"id="bo8"  onclick="game(8)"></div>
+        </div>
+        <div class="result" >
+            <h2 id="res"></h2>
+        </div>
+    </div>
+    <script>
+        let player='🖤'
+        let arr=['','','','','','','','','','']
+         let winPair=[[0,1,2],[3,4,5],[0,3,6],[0,4,8],[2,4,6],[6,7,8],[1,4,7],[2,5,8]]
+         //let win=false
+            function game(i){
+
+                if (arr[i] === "" && !false) {
+    arr[i] = player;
+    document.getElementById('bo'+i).innerHTML = player;
+     winning();
+    
+     
+    
+       
+    
+    
+    
+      player = player === '🖤' ? '🤍' : '🖤'
+    
+     
+  }
+}
+  
+           function winning(){
+         for(let pattern of winPair){
+     let [a,b,c] =pattern
+               if(arr[a] && arr[a]==arr[b] && arr[b]==arr[c]){
+                 document.getElementById("res").innerHTML =` Winner is${player}`;
+                 //win=true;
+                   //return true;
+               }
+            }
+             if(!arr.includes("") && !false){
+      document.getElementById("res").innerHTML = " Draw!";
+        }
+            
+           }  
+
+
+       
+
+
+
+
+        
+    </script>
+</body>
+</html>
